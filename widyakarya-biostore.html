@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Widyakarya — Toko Produk Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #F7F4EF;
+    --bg2:      #EDE8DF;
+    --ink:      #1A1612;
+    --ink2:     #4A4238;
+    --ink3:     #7A7060;
+    --amber:    #B8772A;
+    --amber2:   #D4953C;
+    --amber-lt: #F5DFB0;
+    --amber-bg: #FBF3E4;
+    --white:    #FFFFFF;
+    --border:   rgba(184,119,42,0.18);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink2);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* ── NOISE TEXTURE overlay ── */
+  body::after {
+    content:'';
+    position:fixed; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:999;
+  }
+
+  /* ── BIO HEADER ── */
+  .bio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 64px 24px 48px;
+    background: linear-gradient(180deg, #FBF6EE 0%, var(--bg) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bio::before {
+    content: 'WidyaKarya';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 180px;
+    font-weight: 700;
+    color: var(--amber);
+    opacity: 0.04;
+    top: -20px; left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .avatar {
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--amber), var(--amber2));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(184,119,42,0.3);
+    animation: popIn 0.6s cubic-bezier(.34,1.56,.64,1) both;
+  }
+
+  @keyframes popIn {
+    from { opacity:0; transform:scale(0.7); }
+    to   { opacity:1; transform:scale(1); }
+  }
+
+  .bio-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .bio-tagline {
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 6px 0 14px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .bio-desc {
+    max-width: 480px;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink3);
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .bio-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 28px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink3);
+  }
+
+  .stat-divider { width:1px; background:var(--border); }
+
+  /* social links */
+  .bio-links {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+
+  .bio-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--ink2);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-weight: 400;
+  }
+
+  .bio-link:hover {
+    background: var(--amber-bg);
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(16px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── SECTION ── */
+  .section { padding: 60px 20px; }
+  .section-alt { background: var(--bg2); }
+
+  .container { max-width: 960px; margin: 0 auto; }
+
+  .section-header { margin-bottom: 36px; }
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+
+  /* ── PRODUCT CARDS ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .product-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 48px rgba(184,119,42,0.12);
+    border-color: var(--amber2);
+  }
+
+  .product-thumb {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .thumb-ebook   { background: linear-gradient(135deg, #FFF3DC, #FFE0A0); }
+  .thumb-template{ background: linear-gradient(135deg, #DCF3FF, #A0D8FF); }
+  .thumb-prompt  { background: linear-gradient(135deg, #FDDCFF, #E8A0FF); }
+  .thumb-sheet   { background: linear-gradient(135deg, #DCFFE0, #A0FFBA); }
+
+  .product-badge {
+    position: absolute;
+    top: 12px; right: 12px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+
+  .badge-new  { background: var(--ink); color: #fff; }
+  .badge-hot  { background: #FF5733; color: #fff; }
+  .badge-best { background: var(--amber); color: #fff; }
+
+  .product-body {
+    padding: 20px 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-cat {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .product-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink3);
+    margin-bottom: 16px;
+    flex: 1;
+  }
+
+  .product-includes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .include-tag {
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 8px;
+    background: var(--amber-bg);
+    color: var(--amber);
+    border: 1px solid var(--amber-lt);
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--bg2);
+  }
+
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .product-price span {
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--ink3);
+    display: block;
+    margin-bottom: -4px;
+  }
+
+  .btn-buy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--amber);
+    color: white;
+    padding: 9px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-buy:hover {
+    background: var(--amber2);
+    transform: scale(1.03);
+  }
+
+  /* ── CARA BELI ── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    counter-reset: steps;
+  }
+
+  .step-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--amber);
+    opacity: 0.15;
+    line-height: 1;
+    position: absolute;
+    top: 12px; right: 16px;
+  }
+
+  .step-icon { font-size: 28px; margin-bottom: 12px; }
+  .step-card h4 { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .step-card p  { font-size: 13px; color: var(--ink3); line-height: 1.65; }
+
+  /* ── PAYMENT ── */
+  .payment-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .payment-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .bank-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .bank-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .bank-logo {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .logo-bca   { background:#005BAC; color:#fff; font-size:13px; }
+  .logo-mandiri{background:#003D7A; color:#FFD700; font-size:11px; }
+  .logo-gopay { background:#00AED6; color:#fff; font-size:12px; }
+  .logo-dana  { background:#118EEA; color:#fff; font-size:12px; }
+  .logo-qris  { background:#E30613; color:#fff; font-size:11px; }
+
+  .bank-info { flex:1; }
+  .bank-name { font-size:13px; font-weight:600; color:var(--ink); }
+  .bank-num  { font-size:15px; font-weight:500; color:var(--ink2); letter-spacing:1px; }
+  .bank-holder { font-size:12px; color:var(--ink3); }
+
+  .copy-btn {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-lt);
+    color: var(--amber);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .copy-btn:hover { background: var(--amber); color: white; }
+  .copy-btn.copied { background: #28a745; color: white; border-color: #28a745; }
+
+  .payment-note {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: var(--amber-bg);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 10px 10px 0;
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.65;
+  }
+
+  /* ── KONFIRMASI MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(26,22,18,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 36px;
+    max-width: 480px;
+    width: 100%;
+    position: relative;
+    animation: slideUp 0.35s cubic-bezier(.34,1.4,.64,1) both;
+  }
+
+  @keyframes slideUp {
+    from { opacity:0; transform:translateY(30px) scale(0.97); }
+    to   { opacity:1; transform:translateY(0) scale(1); }
+  }
+
+  .modal-close {
+    position: absolute; top: 16px; right: 20px;
+    background: none; border: none;
+    font-size: 22px; cursor: pointer; color: var(--ink3);
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--ink); }
+
+  .modal-product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .modal-price {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--amber);
+    font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 20px;
+  }
+
+  .modal-steps { list-style: none; margin-bottom: 20px; }
+  .modal-steps li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 13px; color: var(--ink2);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--bg2);
+    line-height: 1.6;
+  }
+  .modal-steps li:last-child { border-bottom: none; }
+  .modal-steps li .num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--amber);
+    color: white;
+    font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .modal-wa {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #25D366;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    justify-content: center;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+  .modal-wa:hover { background: #1ebe5d; transform: translateY(-1px); }
+
+  /* ── DOWNLOAD SECTION ── */
+  .download-note {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--amber-bg);
+    border: 1px dashed var(--amber-lt);
+    border-radius: 16px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .download-note h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .download-note p {
+    font-size: 14px;
+    color: var(--ink3);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 13px;
+    color: var(--ink3);
+    border-top: 1px solid var(--border);
+  }
+
+  footer strong { color: var(--amber); font-weight: 500; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0;
+    background: rgba(247,244,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-brand em { color: var(--amber); font-style: normal; }
+
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--ink3);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .nav-links a:hover { color: var(--amber); }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .products-grid, .steps-grid { grid-template-columns: 1fr; }
+    .bio-stats { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Widya<em>Karya</em></a>
+  <ul class="nav-links">
+    <li><a href="#produk">Produk</a></li>
+    <li><a href="#cara-beli">Cara Beli</a></li>
+    <li><a href="#pembayaran">Pembayaran</a></li>
+  </ul>
+</nav>
+
+<!-- BIO -->
+<div class="bio">
+  <div class="avatar">W</div>
+  <h1 class="bio-name">Widyakarya</h1>
+  <p class="bio-tagline">Toko Produk Digital Premium</p>
+  <p class="bio-desc">
+    Koleksi produk digital berkualitas tinggi — dari e-book, template profesional, prompt AI, hingga spreadsheet tools. Dibuat dengan cermat untuk membantu kamu tumbuh lebih cepat.
+  </p>
+
+  <div class="bio-stats">
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Kategori</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Produk</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Digital</div>
+    </div>
+  </div>
+
+  <div class="bio-links">
+    <a href="https://instagram.com" target="_blank" class="bio-link">📸 Instagram</a>
+    <a href="https://tiktok.com" target="_blank" class="bio-link">🎵 TikTok</a>
+    <a href="https://wa.me/6281234567890" target="_blank" class="bio-link">💬 WhatsApp</a>
+    <a href="mailto:widyakarya@email.com" class="bio-link">✉️ Email</a>
+  </div>
+</div>
+
+<!-- PRODUK -->
+<section class="section" id="produk">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Koleksi Terbaru</p>
+      <h2 class="section-title">Produk Digital<br>Pilihan Terbaik</h2>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- E-BOOK 1 -->
+      <div class="product-card">
+        <div class="product-thumb thumb-ebook">
+          📘
+          <span class="product-badge badge-best">Terlaris</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">E-Book</p>
+          <h3 class="product-name">Panduan Bisnis Online dari Nol</h3>
+          <p class="product-desc">Pelajari strategi membangun bisnis online yang menghasilkan, dari nol hingga profit pertama dalam 30 hari.</p>
+          <div class="product-includes">
+            <span class="include-tag">📄 82 Halaman</span>
+            <span class="include-tag">📊 Infografis</span>
+            <span class="include-tag">✅ Checklist</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">
+              <span>Harga</span>
+              Rp 49.000
+            </div>
+            <button class="btn-buy" onclick="openModal('Panduan Bisnis Online dari Nol', 'Rp 49.000')">
+              🛒 Beli
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- E-BOOK 2 -->
+      <div class="product-card">
+        <div class="product-thumb thumb-ebook">
+          📗
+          <span class="product-badge badge-new">Baru</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">E-Book</p>
+          <h3 class="product-name">Rahasia Content Creator Viral</h3>
+          <p class="product-desc">Strategi lengkap membuat konten yang viral di Instagram, TikTok, dan YouTube — dilengkapi contoh nyata.</p>
+          <div class="product-includes">
+            <span class="include-tag">📄 65 Halaman</span>
+            <span class="include-tag">🎬 Studi Kasus</span>
+            <span class="include-tag">📅 Kalender Konten</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">
+              <span>Harga</span>
+              Rp 59.000
+            </div>
+            <button class="btn-buy" onclick="openModal('Rahasia Content Creator Viral', 'Rp 59.000')">
+              🛒 Beli
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEMPLATE 1 -->
+      <div class="product-card">
+        <div class="product-thumb thumb-template">
+          🎨
+          <span class="product-badge badge-hot">🔥 Hot</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Template Canva</p>
+          <h3 class="product-name">Pack Template Feed Instagram Premium</h3>
+          <p class="product-desc">30 template feed Instagram estetik, siap edit di Canva. Cocok untuk personal brand, UMKM, dan kreator.</p>
+          <div class="product-includes">
+            <span class="include-tag">🖼 30 Template</span>
+            <span class="include-tag">✏️ Editable</span>
+            <span class="include-tag">📐 9:16 & 1:1</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">
+              <span>Harga</span>
+              Rp 39.000
+            </div>
+            <button class="btn-buy" onclick="openModal('Pack Template Feed Instagram Premium', 'Rp 39.000')">
+              🛒 Beli
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEMPLATE 2 -->
+      <div class="product-card">
+        <div class="product-thumb thumb-template">
+          📋
+          <span class="product-badge badge-new">Baru</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Template Notion</p>
+          <h3 class="product-name">Notion Dashboard All-in-One</h3>
+          <p class="product-desc">Workspace Notion lengkap untuk produktivitas harian: to-do, habit tracker, jurnal, dan goal planner.</p>
+          <div class="product-includes">
+            <span class="include-tag">📌 10+ Halaman</span>
+            <span class="include-tag">🔗 Siap Pakai</span>
+            <span class="include-tag">📱 Mobile-friendly</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">
+              <span>Harga</span>
+              Rp 29.000
+            </div>
+            <button class="btn-buy" onclick="openModal('Notion Dashboard All-in-One', 'Rp 29.000')">
+              🛒 Beli
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT AI -->
+      <div class="product-card">
+        <div class="product-thumb thumb-prompt">
+          🤖
+          <span class="product-badge badge-hot">🔥 Tren</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Prompt AI</p>
+          <h3 class="product-name">500+ Prompt ChatGPT untuk Bisnis</h3>
+          <p class="product-desc">Kumpulan prompt ChatGPT terkurasi untuk copywriting, marketing, email bisnis, riset produk, dan lainnya.</p>
+          <div class="product-includes">
+            <span class="include-tag">🧠 500+ Prompt</span>
+            <span class="include-tag">📂 10 Kategori</span>
+            <span class="include-tag">🔄 Update Gratis</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">
+              <span>Harga</span>
+              Rp 79.000
+            </div>
+            <button class="btn-buy" onclick="openModal('500+ Prompt ChatGPT untuk Bisnis', 'Rp 79.000')">
+              🛒 Beli
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPREADSHEET -->
+      <div class="product-card">
+        <div class="product-thumb thumb-sheet">
+          📊
+          <span class="product-badge badge-best">Populer</span>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">Spreadsheet Tools</p>
+          <h3 class="product-name">Template Keuangan Bisnis UMKM</h3>
+          <p class="product-desc">Kelola keuangan usaha dengan mudah: laporan laba rugi, arus kas, stok barang, dan rekap bulanan otomatis.</p>
+          <div class="product-includes">
+            <span class="include-tag">📑 7 Sheet</span>
+            <span class="include-tag">⚡ Otomatis</span>
+            <span class="include-tag">🖨 Siap Cetak</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">
+              <span>Harga</span>
+              Rp 45.000
+            </div>
+            <button class="btn-buy" onclick="openModal('Template Keuangan Bisnis UMKM', 'Rp 45.000')">
+              🛒 Beli
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CARA BELI -->
+<section class="section section-alt" id="cara-beli">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Panduan Pembelian</p>
+      <h2 class="section-title">Cara Beli &<br>Dapatkan Produk</h2>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-icon">🛒</div>
+        <h4>Pilih Produk</h4>
+        <p>Klik tombol "Beli" pada produk yang kamu inginkan. Detail harga dan instruksi akan muncul.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-icon">💸</div>
+        <h4>Transfer Pembayaran</h4>
+        <p>Transfer sesuai harga ke rekening yang tertera. Simpan bukti transfer kamu.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-icon">📲</div>
+        <h4>Kirim Konfirmasi</h4>
+        <p>Kirim bukti transfer + nama produk via WhatsApp ke nomor kami untuk verifikasi.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-icon">📦</div>
+        <h4>Terima Link Unduh</h4>
+        <p>Setelah pembayaran terverifikasi, link unduh produk akan dikirim dalam 1×15 menit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEMBAYARAN -->
+<section class="section" id="pembayaran">
+  <div class="container">
+    <div class="section-header" style="text-align:center">
+      <p class="section-eyebrow">Info Rekening</p>
+      <h2 class="section-title">Metode Pembayaran</h2>
+    </div>
+
+    <div class="payment-box">
+      <p class="payment-title">📋 Transfer ke Salah Satu Rekening</p>
+
+      <div class="bank-list">
+
+        <div class="bank-item">
+          <div class="bank-logo logo-bca">BCA</div>
+          <div class="bank-info">
+            <div class="bank-name">Bank BCA</div>
+            <div class="bank-num">1234567890</div>
+            <div class="bank-holder">a.n. Widyakarya Store</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('1234567890', this)">Salin</button>
+        </div>
+
+        <div class="bank-item">
+          <div class="bank-logo logo-mandiri">MDR</div>
+          <div class="bank-info">
+            <div class="bank-name">Bank Mandiri</div>
+            <div class="bank-num">1100009876543</div>
+            <div class="bank-holder">a.n. Widyakarya Store</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('1100009876543', this)">Salin</button>
+        </div>
+
+        <div class="bank-item">
+          <div class="bank-logo logo-gopay">GP</div>
+          <div class="bank-info">
+            <div class="bank-name">GoPay</div>
+            <div class="bank-num">0812-3456-7890</div>
+            <div class="bank-holder">a.n. Widyakarya Store</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('081234567890', this)">Salin</button>
+        </div>
+
+        <div class="bank-item">
+          <div class="bank-logo logo-dana">DANA</div>
+          <div class="bank-info">
+            <div class="bank-name">DANA</div>
+            <div class="bank-num">0812-3456-7890</div>
+            <div class="bank-holder">a.n. Widyakarya Store</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('081234567890', this)">Salin</button>
+        </div>
+
+        <div class="bank-item">
+          <div class="bank-logo logo-qris">QRIS</div>
+          <div class="bank-info">
+            <div class="bank-name">QRIS Universal</div>
+            <div class="bank-num">Scan QR via aplikasi apapun</div>
+            <div class="bank-holder">a.n. Widyakarya Store</div>
+          </div>
+          <span style="font-size:28px;">📱</span>
+        </div>
+
+      </div>
+
+      <div class="payment-note">
+        ⚡ <strong>Konfirmasi via WhatsApp</strong> setelah transfer ke <strong>0812-3456-7890</strong> dengan format:<br>
+        <em>Nama – Nama Produk – Jumlah Transfer – Bukti Bayar</em>.<br>
+        Link unduh dikirim maksimal <strong>15 menit</strong> setelah konfirmasi diterima.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 <strong>Widyakarya</strong> · Toko Produk Digital · Semua hak dilindungi<br>
+  <span style="font-size:12px; opacity:0.6; margin-top:4px; display:block;">Pertanyaan? Hubungi kami di WhatsApp: 0812-3456-7890</span>
+</footer>
+
+<!-- MODAL BELI -->
+<div class="modal-overlay" id="buyModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <p style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--amber); margin-bottom:6px;">Instruksi Pembelian</p>
+    <h3 class="modal-product-name" id="modal-product-name">Nama Produk</h3>
+    <div class="modal-price" id="modal-price">Rp 0</div>
+
+    <ol class="modal-steps">
+      <li>
+        <span class="num">1</span>
+        Transfer sejumlah <strong id="modal-price-inline">Rp 0</strong> ke salah satu rekening di bawah halaman ini (BCA / Mandiri / GoPay / DANA / QRIS).
+      </li>
+      <li>
+        <span class="num">2</span>
+        Simpan <strong>bukti transfer / screenshot</strong> pembayaran kamu.
+      </li>
+      <li>
+        <span class="num">3</span>
+        Kirim konfirmasi via WhatsApp dengan format: <em>Nama – Nama Produk – Bukti Bayar</em>.
+      </li>
+      <li>
+        <span class="num">4</span>
+        Link unduh produk akan dikirimkan dalam <strong>maksimal 15 menit</strong> ✅
+      </li>
+    </ol>
+
+    <a href="https://wa.me/6281234567890?text=Halo%20Widyakarya%2C%20saya%20ingin%20membeli%20produk%3A%20" 
+       id="modal-wa-link"
+       target="_blank" 
+       class="modal-wa">
+      💬 Konfirmasi via WhatsApp
+    </a>
+  </div>
+</div>
+
+<script>
+  function openModal(name, price) {
+    document.getElementById('modal-product-name').textContent = name;
+    document.getElementById('modal-price').textContent = price;
+    document.getElementById('modal-price-inline').textContent = price;
+    const waLink = document.getElementById('modal-wa-link');
+    waLink.href = `https://wa.me/6281234567890?text=Halo+Widyakarya,+saya+ingin+membeli+produk:+${encodeURIComponent(name)}+(${encodeURIComponent(price)})`;
+    document.getElementById('buyModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('buyModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('buyModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  function copyText(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓ Tersalin';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Salin';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
